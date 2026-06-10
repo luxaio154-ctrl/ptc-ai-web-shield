@@ -81,9 +81,15 @@ def analyze(scan_result: dict) -> dict:
 
         # 2. ส่ง prompt ให้ Gemini
         response = model.generate_content(prompt)
-        result["analysis"] = response.text
-
-        # 3. คำนวณ risk level จากคะแนน
+       # 2. ส่ง prompt ให้ Gemini แบบ Streaming (ค่อยๆ ทยอยส่งข้อมูลป้องกันเว็บตัดการเชื่อมต่อ)
+        response = model.generate_content(prompt, stream=True, request_options={"timeout": 120.0})
+        
+        # รวบรวมข้อความที่ทยอยส่งมามารวมกันเป็นก้อนเดียวเพื่อส่งต่อให้ระบบแสดงผล
+        full_text = ""
+        for chunk in response:
+            full_text += chunk.text
+            
+        result["analysis"] = full_text
         score = scan_result.get("headers", {}).get("score", 0)
         result["score"] = score
         if   score >= 70: result["risk_level"] = "LOW"
