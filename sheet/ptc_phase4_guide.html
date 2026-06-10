@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phase 4 — Complete Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Fira+Code:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf7f4;--paper:#fff;--ink:#1a1612;--ink2:#3d342a;
+  --muted:#8c7d6e;--border:#e5ddd4;--bd2:#d4c8bc;
+  --navy:#0a2342;--steel:#1e4d8c;--sky:#0369a1;
+  --lime:#15803d;--amber:#b45309;--red:#991b1b;--violet:#5b21b6;
+  --navy-bg:#f0f4ff;--lime-bg:#f0fdf4;--amber-bg:#fffbeb;--red-bg:#fef2f2;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans Thai',sans-serif;font-size:15px;line-height:1.75}
+
+.bar{background:var(--ink);height:46px;display:flex;align-items:center;padding:0 32px;gap:12px;position:sticky;top:0;z-index:100}
+.bd{width:11px;height:11px;border-radius:50%}
+.bdr{background:#ff5f57}.bdy{background:#febc2e}.bdg{background:#28c840}
+.bar-path{font-family:'Fira Code',monospace;font-size:11px;color:#6b5e50;margin-left:4px}
+.bar-path span{color:#f0a855}
+.bar-tag{margin-left:auto;background:rgba(240,168,85,.15);border:1px solid rgba(240,168,85,.3);color:#f0a855;font-family:'Fira Code',monospace;font-size:10px;padding:3px 12px;border-radius:2px;letter-spacing:.1em}
+
+.hero{padding:56px 56px 44px;border-bottom:1px solid var(--border);background:linear-gradient(180deg,#fff 0%,var(--bg) 100%)}
+.hero-tag{font-family:'Fira Code',monospace;font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+h1{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,56px);line-height:1.08;color:var(--ink);margin-bottom:12px}
+h1 em{color:var(--navy);font-style:italic}
+.hero-sub{font-size:15px;color:var(--muted);max-width:600px;line-height:1.8;font-weight:300}
+
+.phase-pills{display:flex;gap:8px;margin-top:24px;flex-wrap:wrap}
+.pp{padding:6px 16px;border-radius:100px;font-size:12px;font-weight:600;border:1.5px solid}
+.pp-done{background:var(--lime-bg);border-color:#86efac;color:var(--lime)}
+.pp-now{background:var(--navy-bg);border-color:#93c5fd;color:var(--steel);font-weight:700}
+.pp-next{background:var(--bg);border-color:var(--border);color:var(--muted)}
+
+.wrap{max-width:960px;margin:0 auto;padding:40px 56px 100px}
+
+.chapter{margin-bottom:48px}
+.ch-hd{display:flex;align-items:baseline;gap:12px;margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.ch-n{font-family:'Fira Code',monospace;font-size:11px;color:var(--bd2);letter-spacing:.1em}
+.ch-title{font-family:'Playfair Display',serif;font-size:24px;color:var(--ink)}
+.ch-title em{color:var(--navy)}
+.ch-badge{margin-left:auto;font-family:'Fira Code',monospace;font-size:10px;padding:3px 10px;border-radius:3px}
+.b-new{background:var(--lime-bg);color:var(--lime);border:1px solid #86efac}
+.b-upd{background:var(--amber-bg);color:var(--amber);border:1px solid #fde68a}
+.b-dep{background:var(--navy-bg);color:var(--steel);border:1px solid #93c5fd}
+
+.prose{font-size:14.5px;color:var(--ink2);line-height:1.9;margin-bottom:16px}
+.prose strong{color:var(--ink)}
+.prose code{font-family:'Fira Code',monospace;font-size:12px;background:var(--border);padding:1px 5px;border-radius:3px}
+
+.note{border-radius:8px;padding:14px 18px;margin:14px 0;display:flex;gap:12px;font-size:14px;line-height:1.75;align-items:flex-start}
+.ni{font-size:18px;flex-shrink:0;margin-top:2px}
+.nb strong{display:block;margin-bottom:3px}
+.n-navy{background:var(--navy-bg);border:1px solid #93c5fd;color:#1e3a6e}
+.n-lime{background:var(--lime-bg);border:1px solid #86efac;color:var(--lime)}
+.n-amber{background:var(--amber-bg);border:1px solid #fde68a;color:var(--amber)}
+.n-red{background:var(--red-bg);border:1px solid #fecaca;color:var(--red)}
+
+/* code block */
+.cb{border-radius:10px;overflow:hidden;margin:16px 0;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.cb-top{background:#2c2618;padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+.cb-name{font-family:'Fira Code',monospace;font-size:12px;color:#a08060;display:flex;align-items:center;gap:8px}
+.cb-name::before{content:'';width:8px;height:8px;border-radius:50%;background:#f0a855}
+.copy-btn{font-family:'Fira Code',monospace;font-size:10px;color:#6b5540;background:none;border:1px solid #3d3020;border-radius:4px;padding:3px 10px;cursor:pointer;transition:all .15s}
+.copy-btn:hover{background:#3d3020;color:#a08060}
+.copy-btn.ok{color:#28c840;border-color:#28c840}
+.cb-body{background:#1a1612;font-family:'Fira Code',monospace;font-size:12.5px;color:#c8bfb0;padding:16px 20px;overflow-x:auto;line-height:2;white-space:pre}
+
+/* vuln table */
+.vtable{width:100%;border-collapse:collapse;font-size:13px;margin:14px 0}
+.vtable th{background:var(--navy);color:#fff;padding:10px 12px;text-align:left;font-size:11px;letter-spacing:.06em;font-weight:700}
+.vtable td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5}
+.vtable tr:nth-child(odd) td{background:#f9f6f1}
+.vtable tr:nth-child(even) td{background:#fff}
+.sev-c{background:#7f1d1d;color:#fff;padding:2px 7px;border-radius:3px;font-size:10px;font-weight:700;white-space:nowrap}
+.sev-h{background:var(--red);color:#fff;padding:2px 7px;border-radius:3px;font-size:10px;font-weight:700;white-space:nowrap}
+.sev-m{background:var(--amber);color:#fff;padding:2px 7px;border-radius:3px;font-size:10px;font-weight:700;white-space:nowrap}
+.sev-l{background:var(--lime);color:#fff;padding:2px 7px;border-radius:3px;font-size:10px;font-weight:700;white-space:nowrap}
+
+/* file list */
+.flist{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+@media(max-width:600px){.flist{grid-template-columns:1fr}}
+.fcard{background:var(--paper);border:1px solid var(--border);border-radius:8px;padding:14px 16px}
+.fcard-name{font-family:'Fira Code',monospace;font-size:12px;color:var(--sky);font-weight:600;margin-bottom:4px}
+.fcard-desc{font-size:12.5px;color:var(--muted);line-height:1.5}
+.fcard.new{border-left:3px solid var(--lime)}
+.fcard.updated{border-left:3px solid var(--amber)}
+
+/* step list */
+.steps{counter-reset:step;display:flex;flex-direction:column;gap:0}
+.step{display:flex;gap:16px;padding:14px 0;position:relative;counter-increment:step}
+.step:not(:last-child)::after{content:'';position:absolute;left:15px;top:48px;width:2px;height:calc(100% - 28px);background:linear-gradient(180deg,var(--border) 0%,transparent 100%)}
+.step-dot{width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Fira Code',monospace;font-size:12px;font-weight:600;flex-shrink:0;content:counter(step);position:relative;z-index:1}
+.step-dot::before{content:counter(step)}
+.step-body{padding-top:4px}
+.step-title{font-size:14.5px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.step-desc{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* deploy cards */
+.deploy-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:16px 0}
+@media(max-width:700px){.deploy-grid{grid-template-columns:1fr}}
+.deploy-card{background:var(--paper);border:1px solid var(--border);border-radius:8px;padding:18px}
+.dc-icon{font-size:24px;margin-bottom:8px}
+.dc-title{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.dc-desc{font-size:12px;color:var(--muted);line-height:1.5}
+.dc-badge{display:inline-block;font-family:'Fira Code',monospace;font-size:9px;padding:2px 7px;border-radius:3px;margin-top:6px;background:var(--lime-bg);color:var(--lime);border:1px solid #86efac}
+
+/* done banner */
+.done{background:linear-gradient(135deg,var(--navy),var(--steel));border-radius:12px;padding:32px;text-align:center;color:#fff;margin-top:32px}
+.done-title{font-family:'Playfair Display',serif;font-size:32px;margin-bottom:8px;color:#fbbf24}
+.done-sub{font-size:14px;color:#bfdbfe;margin-bottom:20px}
+.done-tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.done-tag{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#e0f2fe;font-size:12px;padding:5px 14px;border-radius:100px}
+
+@media(max-width:700px){.hero,.wrap{padding-left:20px;padding-right:20px}.hero{padding-top:32px}}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div style="display:flex;gap:5px"><div class="bd bdr"></div><div class="bd bdy"></div><div class="bd bdg"></div></div>
+  <span class="bar-path">ptc-ai-web-shield / <span>phase-4</span> / final</span>
+  <span class="bar-tag">PHASE 4 — FINAL</span>
+</div>
+
+<div class="hero">
+  <div class="hero-tag">PHASE 4 · COMPLETE GUIDE · PTC AI WEB SHIELD</div>
+  <h1>Final Phase —<br><em>UI + Scanner + PDF + Deploy</em></h1>
+  <p class="hero-sub">อัปเกรด Scanner ตรวจ WebServer version & CVE, UI สวยงาม, รายงาน ISO/IEC 27001 PDF, Deploy บน Streamlit Cloud พร้อมส่งประกวด</p>
+  <div class="phase-pills">
+    <span class="pp pp-done">✓ Phase 1: Setup</span>
+    <span class="pp pp-done">✓ Phase 2: Scanner</span>
+    <span class="pp pp-done">✓ Phase 3: AI Engine</span>
+    <span class="pp pp-now">● Phase 4: Final ← ตอนนี้</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ─── ไฟล์ที่ต้องสร้าง/อัปเดต ─── -->
+  <div class="chapter">
+    <div class="ch-hd">
+      <span class="ch-n">OVERVIEW</span>
+      <h2 class="ch-title">ไฟล์ที่สร้าง/อัปเดต<em> Phase 4</em></h2>
+    </div>
+    <div class="flist">
+      <div class="fcard new">
+        <div class="fcard-name">src/scanner/server_info.py</div>
+        <div class="fcard-desc">ตรวจ WebServer version, HTTP/2, CVE Database, HTTP/2 DoS Risk</div>
+      </div>
+      <div class="fcard new">
+        <div class="fcard-name">src/report_generator.py</div>
+        <div class="fcard-desc">สร้าง PDF รายงานมาตรฐาน ISO/IEC 27001:2022 ด้วย reportlab</div>
+      </div>
+      <div class="fcard updated">
+        <div class="fcard-name">app.py</div>
+        <div class="fcard-desc">UI สวยงาม Dark Theme, Tab layout, Metrics, ปุ่ม Download PDF</div>
+      </div>
+      <div class="fcard new">
+        <div class="fcard-name">requirements.txt (update)</div>
+        <div class="fcard-desc">เพิ่ม reportlab, h2 (HTTP/2 support สำหรับ httpx)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── CHAPTER 1: server_info.py ─── -->
+  <div class="chapter" id="c1">
+    <div class="ch-hd">
+      <span class="ch-n">CHAPTER 01</span>
+      <h2 class="ch-title"><em>server_info.py</em> — ตรวจ WebServer & CVE</h2>
+      <span class="ch-badge b-new">ไฟล์ใหม่</span>
+    </div>
+
+    <p class="prose">Module นี้ตรวจสอบ <strong>3 สิ่งที่เพิ่มขึ้นจาก Phase 2</strong> ครอบคลุมช่องโหว่ WebServer ทั้งหมดที่โจทย์ระบุ</p>
+
+    <table class="vtable">
+      <thead><tr><th>สิ่งที่ตรวจ</th><th>วิธีตรวจ</th><th>ระดับความเสี่ยง</th><th>CVE ตัวอย่าง</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Version WebServer ที่มีช่องโหว่</strong><br><small>nginx &lt; 1.25.3, Apache &lt; 2.4.51</small></td>
+          <td>ดู Server header → เทียบ VULN_DB</td>
+          <td><span class="sev-c">CRITICAL</span> <span class="sev-h">HIGH</span></td>
+          <td>CVE-2021-41773, CVE-2023-25690</td>
+        </tr>
+        <tr>
+          <td><strong>Version Disclosure</strong><br><small>โชว์ version แต่ไม่มี known CVE</small></td>
+          <td>Regex หา version ใน Server header</td>
+          <td><span class="sev-l">LOW</span></td>
+          <td>Information Disclosure</td>
+        </tr>
+        <tr>
+          <td><strong>nginx + HTTP/2 → DoS</strong><br><small>CVE-2023-44487 Zero-day</small></td>
+          <td>nginx version &lt; 1.25.3 AND HTTP/2 enabled</td>
+          <td><span class="sev-h">HIGH</span></td>
+          <td>CVE-2023-44487 (CVSS 7.5)</td>
+        </tr>
+        <tr>
+          <td><strong>HTTP Version Detection</strong><br><small>HTTP/1.1 หรือ HTTP/2</small></td>
+          <td>httpx response.http_version</td>
+          <td><span class="sev-l">INFO</span></td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note n-red">
+      <span class="ni">🚨</span>
+      <div class="nb">
+        <strong>CVE-2023-44487 — HTTP/2 Rapid Reset (Zero-day 2023)</strong>
+        nginx เวอร์ชัน &lt; 1.25.3 ที่เปิด HTTP/2 เสี่ยงต่อการโจมตี DoS แบบ Rapid Reset
+        ผู้โจมตีส่ง RST_STREAM ซ้ำๆ ทำให้ server ล่ม — ถูกใช้โจมตีจริงในป่า ก.ย. 2566
+        <br><strong>แก้ไข:</strong> อัปเกรด nginx 1.25.3+ หรือเพิ่ม limit_conn + limit_req
+      </div>
+    </div>
+
+    <p class="prose" style="margin-top:16px"><strong>คำสั่งติดตั้ง httpx พร้อม HTTP/2 support:</strong></p>
+    <div class="cb">
+      <div class="cb-top"><span class="cb-name">Terminal (venv)</span><button class="copy-btn" onclick="cp(this,'i1')">copy</button></div>
+      <div class="cb-body" id="i1">pip install "httpx[http2]" h2 reportlab</div>
+    </div>
+
+    <p class="prose"><strong>ไฟล์ที่ต้องสร้าง</strong> <code>src/scanner/server_info.py</code> — ดาวน์โหลดไฟล์ด้านล่างและวางใน folder นั้นครับ</p>
+
+    <div class="note n-lime">
+      <span class="ni">✅</span>
+      <div class="nb">
+        <strong>ทดสอบ server_info.py ด้วย:</strong>
+        <code style="display:block;font-family:'Fira Code',monospace;font-size:12px;margin-top:6px">cd src &amp;&amp; python scanner/server_info.py https://nginx.org</code>
+        ควรเห็น JSON ที่มี vulnerabilities list และ dos_risk field
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── CHAPTER 2: report_generator.py ─── -->
+  <div class="chapter" id="c2">
+    <div class="ch-hd">
+      <span class="ch-n">CHAPTER 02</span>
+      <h2 class="ch-title"><em>report_generator.py</em> — PDF ISO/IEC 27001</h2>
+      <span class="ch-badge b-new">ไฟล์ใหม่</span>
+    </div>
+
+    <p class="prose">รายงาน PDF ที่สร้างขึ้นครอบคลุม <strong>7 Section</strong> ตามมาตรฐาน ISO/IEC 27001:2022 Annex A ใช้ <code>reportlab</code> library</p>
+
+    <table class="vtable">
+      <thead><tr><th>Section</th><th>เนื้อหา</th><th>ISO Control</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1. Cover Page</strong></td><td>ชื่อองค์กร, URL, วันที่, Security Score, คะแนนสีแดง/เหลือง/เขียว, Confidential</td><td>—</td></tr>
+        <tr><td><strong>2. Executive Summary</strong></td><td>ตาราง metrics รวม, ISO Control Reference Table</td><td>A.8.8</td></tr>
+        <tr><td><strong>3. Technical Findings</strong></td><td>WebServer Analysis, CVE รายละเอียด, HTTP/2 DoS Alert, Security Headers Table</td><td>A.8.8, A.8.23, A.8.9</td></tr>
+        <tr><td><strong>4. SSL/TLS Analysis</strong></td><td>Certificate validity, issuer, expiry, days remaining</td><td>A.8.26</td></tr>
+        <tr><td><strong>5. CVE Report</strong></td><td>CVE แต่ละตัวพร้อม severity bar, description, fix</td><td>A.8.8</td></tr>
+        <tr><td><strong>6. AI Analysis</strong></td><td>ผลวิเคราะห์จาก Gemini ครบ 4 หัวข้อ</td><td>—</td></tr>
+        <tr><td><strong>7. Remediation Plan</strong></td><td>Priority table พร้อม timeline, ISO control reference</td><td>A.8.8, A.5.30</td></tr>
+        <tr><td><strong>Appendix</strong></td><td>Raw headers, HTML summary, tool methodology</td><td>—</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note n-amber">
+      <span class="ni">⚠️</span>
+      <div class="nb">
+        <strong>Font สำหรับภาษาไทยใน PDF</strong>
+        report_generator.py จะหา Thai font อัตโนมัติใน system
+        บน Windows ใช้ <code>tahoma.ttf</code> หรือ <code>arial.ttf</code>
+        ถ้าข้อความไทยแสดงเป็น ??? ให้ copy ไฟล์ <code>C:\Windows\Fonts\tahoma.ttf</code>
+        ไปวางใน folder โปรเจกต์ แล้วแก้ path ในฟังก์ชัน <code>_setup_fonts()</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── CHAPTER 3: app.py ─── -->
+  <div class="chapter" id="c3">
+    <div class="ch-hd">
+      <span class="ch-n">CHAPTER 03</span>
+      <h2 class="ch-title">UI <em>สวยงาม</em> — app.py Final</h2>
+      <span class="ch-badge b-upd">อัปเดต</span>
+    </div>
+
+    <p class="prose">UI ใหม่ใช้ Dark Theme ที่ออกแบบสำหรับ Cybersecurity Dashboard โดยเฉพาะ ครอบคลุมทุก feature:</p>
+
+    <table class="vtable">
+      <thead><tr><th>Feature</th><th>รายละเอียด</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Hero Header</strong></td><td>ชื่อโปรเจกต์ + badge PSU Future Tech</td></tr>
+        <tr><td><strong>Metric Row (6 การ์ด)</strong></td><td>Score, Risk Level, SSL, Headers Missing, CVE count, DoS Risk</td></tr>
+        <tr><td><strong>5 Tabs</strong></td><td>AI Analysis · Server Info · Headers · SSL · Raw Data</td></tr>
+        <tr><td><strong>Server Tab</strong></td><td>Version detection table, CVE list, DoS warning</td></tr>
+        <tr><td><strong>PDF Export</strong></td><td>กด Generate → ดาวน์โหลด PDF ทันที</td></tr>
+        <tr><td><strong>Progress Bar</strong></td><td>แสดงขั้นตอน scan แบบ realtime</td></tr>
+        <tr><td><strong>Session State</strong></td><td>ไม่ต้องสแกนซ้ำถ้าเปลี่ยน tab</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note n-navy">
+      <span class="ni">▶</span>
+      <div class="nb">
+        <strong>ทดสอบ UI:</strong>
+        <code style="display:block;font-family:'Fira Code',monospace;font-size:12px;margin-top:6px">streamlit run app.py</code>
+        เปิดเบราว์เซอร์ที่ <code>http://localhost:8501</code> ลองสแกน <code>https://www.ptc.ac.th</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── CHAPTER 4: requirements.txt ─── -->
+  <div class="chapter" id="c4">
+    <div class="ch-hd">
+      <span class="ch-n">CHAPTER 04</span>
+      <h2 class="ch-title">อัปเดต <em>requirements.txt</em></h2>
+      <span class="ch-badge b-upd">อัปเดต</span>
+    </div>
+
+    <div class="cb">
+      <div class="cb-top"><span class="cb-name">requirements.txt (Final)</span><button class="copy-btn" onclick="cp(this,'r1')">copy</button></div>
+      <div class="cb-body" id="r1">streamlit>=1.35.0
+httpx[http2]>=0.27.0
+h2>=4.1.0
+beautifulsoup4>=4.12.0
+google-generativeai>=0.8.0
+python-whois>=0.9.0
+cachetools>=5.3.0
+lxml>=5.0.0
+cryptography>=42.0.0
+python-dotenv>=1.0.0
+reportlab>=4.0.0</div>
+    </div>
+
+    <div class="note n-amber">
+      <span class="ni">⚠️</span>
+      <div class="nb"><strong>สำคัญ:</strong> <code>httpx[http2]</code> ต่างจาก <code>httpx</code> ปกติ ต้องใส่ <code>[http2]</code> เพื่อให้ตรวจ HTTP/2 ได้จริง</div>
+    </div>
+  </div>
+
+  <!-- ─── CHAPTER 5: Deploy ─── -->
+  <div class="chapter" id="c5">
+    <div class="ch-hd">
+      <span class="ch-n">CHAPTER 05</span>
+      <h2 class="ch-title">Deploy บน <em>Streamlit Cloud</em></h2>
+      <span class="ch-badge b-dep">Deploy</span>
+    </div>
+
+    <div class="deploy-grid">
+      <div class="deploy-card">
+        <div class="dc-icon">📦</div>
+        <div class="dc-title">GitHub Repository</div>
+        <div class="dc-desc">Push โค้ดทั้งหมดขึ้น GitHub public repo (ห้ามใส่ .env)</div>
+        <span class="dc-badge">Step 1</span>
+      </div>
+      <div class="deploy-card">
+        <div class="dc-icon">🌐</div>
+        <div class="dc-title">Streamlit Cloud</div>
+        <div class="dc-desc">share.streamlit.io → New App → เลือก repo → app.py</div>
+        <span class="dc-badge">Step 2</span>
+      </div>
+      <div class="deploy-card">
+        <div class="dc-icon">🔑</div>
+        <div class="dc-title">Secrets</div>
+        <div class="dc-desc">Advanced Settings → Secrets → ใส่ GEMINI_API_KEY</div>
+        <span class="dc-badge">Step 3</span>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-dot"></div>
+        <div class="step-body">
+          <div class="step-title">Push โค้ดขึ้น GitHub</div>
+          <div class="step-desc">ตรวจสอบว่า .gitignore มี .env และ venv/ แล้ว</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-dot"></div>
+        <div class="step-body">
+          <div class="step-title">เปิด share.streamlit.io แล้ว Sign in</div>
+          <div class="step-desc">ใช้ GitHub account เดียวกัน</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-dot"></div>
+        <div class="step-body">
+          <div class="step-title">New App → เลือก repo และ main file</div>
+          <div class="step-desc">Repository: ptc-ai-web-shield / Branch: main / Main file path: app.py</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-dot"></div>
+        <div class="step-body">
+          <div class="step-title">Advanced settings → Secrets</div>
+          <div class="step-desc">ใส่: <code>GEMINI_API_KEY = "AIzaXXXXXX"</code> — Streamlit จะอ่านค่านี้แทน .env</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-dot"></div>
+        <div class="step-body">
+          <div class="step-title">กด Deploy! รอ ~2 นาที</div>
+          <div class="step-desc">ได้ URL สาธารณะ เช่น <code>https://ptc-ai-web-shield.streamlit.app</code></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cb">
+      <div class="cb-top"><span class="cb-name">.gitignore (ตรวจสอบก่อน push)</span><button class="copy-btn" onclick="cp(this,'gi1')">copy</button></div>
+      <div class="cb-body" id="gi1">.env
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+*.pdf</div>
+    </div>
+
+    <div class="cb">
+      <div class="cb-top"><span class="cb-name">Git commands (ทำครั้งเดียว)</span><button class="copy-btn" onclick="cp(this,'git1')">copy</button></div>
+      <div class="cb-body" id="git1">cd C:\Users\...\ptc-ai-web-shield
+git init
+git add .
+git commit -m "feat: PTC AI Web Shield v1.0 - Phase 4 Complete"
+git remote add origin https://github.com/YOUR_USERNAME/ptc-ai-web-shield.git
+git push -u origin main</div>
+    </div>
+
+    <div class="note n-lime">
+      <span class="ni">🎯</span>
+      <div class="nb">
+        <strong>Streamlit Cloud Secrets (แทน .env):</strong><br>
+        ใน Advanced Settings ใส่ข้อความนี้ใน Secrets text box:
+        <code style="display:block;font-family:'Fira Code',monospace;font-size:12px;margin-top:6px">GEMINI_API_KEY = "AIzaXXXXXXXXXXXXXXXX"</code>
+        <code style="font-family:'Fira Code',monospace;font-size:12px">ORG_NAME = "วิทยาลัยเทคนิคปัตตานี"</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── DONE BANNER ─── -->
+  <div class="done">
+    <div class="done-title">🎉 Project Complete!</div>
+    <p class="done-sub">PTC AI Web Shield พร้อมส่งประกวด PSU Future Tech Challenge 2026<br>Scanner Core · AI Analysis · ISO 27001 PDF · Dark Theme UI · Deployed</p>
+    <div class="done-tags">
+      <span class="done-tag">✓ HTTP Headers Scan</span>
+      <span class="done-tag">✓ SSL Certificate Check</span>
+      <span class="done-tag">✓ WebServer CVE Detection</span>
+      <span class="done-tag">✓ HTTP/2 DoS Risk (CVE-2023-44487)</span>
+      <span class="done-tag">✓ AI Analysis (Gemini 2.0)</span>
+      <span class="done-tag">✓ ISO/IEC 27001 PDF Report</span>
+      <span class="done-tag">✓ Streamlit Cloud Deploy</span>
+      <span class="done-tag">✓ Passive Scan Only</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function cp(btn,id){
+  const el=document.getElementById(id);
+  if(!el)return;
+  navigator.clipboard.writeText(el.innerText).then(()=>{
+    btn.textContent='copied!';btn.classList.add('ok');
+    setTimeout(()=>{btn.textContent='copy';btn.classList.remove('ok');},2000);
+  });
+}
+</script>
+</body>
+</html>
