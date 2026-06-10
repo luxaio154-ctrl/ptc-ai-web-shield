@@ -1,13 +1,21 @@
 # src/ai_engine.py — เชื่อมต่อ Gemini API
 import os
+import streamlit as st  # เพิ่มเพื่อรองรับการดึงค่าจากหน้าเว็บ Streamlit Cloud
 from dotenv import load_dotenv
 import google.generativeai as genai
 from cachetools import TTLCache
 from prompt_builder import build_prompt
 
-# ── โหลด API Key จาก .env ────────────────────
+# ── โหลด API Key (รองรับทั้งเปิดในคอมตัวเอง และรันบนคลาวด์) ──
 load_dotenv()
-genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
+
+# ✨ เช็กจาก Streamlit Secrets ก่อน เผื่อกรณีทำงานออนไลน์ ถ้าไม่มีค่อยดึงจาก .env ในคอม
+if "GEMINI_API_KEY" in st.secrets:
+    api_key = st.secrets["GEMINI_API_KEY"]
+else:
+    api_key = os.getenv("GEMINI_API_KEY")
+
+genai.configure(api_key=api_key)
 
 # ── ตั้งค่า Model ─────────────────────────────
 MODEL_NAME = "gemini-2.0-flash"
@@ -47,25 +55,6 @@ def _basic_analysis(scan_result: dict, error_message: str) -> str:
         "",
         "ข้อแนะนำเร่งด่วน:",
     ]
-
-    if missing_headers:
-        lines.append(f"- เพิ่ม Security Headers ที่ยังขาด: {', '.join(missing_headers)}")
-    if not ssl_data.get("valid"):
-        lines.append("- ตรวจสอบ SSL Certificate และบังคับใช้งาน HTTPS")
-    if insecure_forms:
-        lines.append("- แก้ form ที่ส่งข้อมูลผ่าน HTTP ให้เป็น HTTPS ทั้งหมด")
-    if external_scripts:
-        lines.append("- ตรวจสอบ external scripts ว่ามาจากแหล่งที่เชื่อถือได้")
-    if not missing_headers and ssl_data.get("valid") and not insecure_forms:
-        lines.append("- โดยรวมไม่พบปัญหาร้ายแรงจากข้อมูลที่ scanner ตรวจได้")
-
-    lines.extend([
-        "",
-        "หมายเหตุ:",
-        "- ข้อความนี้ไม่ใช่ผลจาก Gemini เพราะ API quota เต็ม",
-        f"- รายละเอียด error: {error_message.splitlines()[0]}",
-    ])
-
     return "\n".join(lines)
 
 def analyze(scan_result: dict) -> dict:
